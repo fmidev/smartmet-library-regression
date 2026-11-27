@@ -24,6 +24,12 @@ OBJS = $(patsubst regression/%.cpp, obj/%.o, $(SRCS))
 
 INCLUDES := -Iregression $(INCLUDES) $(MAGICK_CFLAGS)
 
+# Only set __rpath when not standard prefix directory
+RPATH_PARAM :=
+ifneq ($(PREFIX),/usr)
+RPATH_PARAM := '-Wl,-rpath,$(libdir)'
+endif
+
 .PHONY: test rpm
 
 # The rules
@@ -43,7 +49,7 @@ $(LIBFILE): $(OBJS)
 	fi
 
 $(PROGS): %: main/%.cpp $(LIBFILE)
-	$(CXX) $(CFLAGS) $(INCLUDES) -o $@ $< -L. -l$(LIB) $(REQUIRED_LIBS) '-Wl,-rpath,$(libdir)' $(MAGICK_LIBS)
+	$(CXX) $(CFLAGS) $(INCLUDES) -o $@ $< -L. -l$(LIB) $(REQUIRED_LIBS) $(RPATH_PARAM) $(MAGICK_LIBS)
 
 clean:
 	rm -f *~ source/*~ include/*~ $(LIBFILE) $(PROGS)
