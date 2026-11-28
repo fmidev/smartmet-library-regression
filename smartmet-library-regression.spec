@@ -4,7 +4,7 @@
 %define debug_package %{nil}
 Summary: regression test library
 Name: %{SPECNAME}
-Version: 26.11.27
+Version: 26.11.28
 Release: 1%{?dist}.fmi
 License: MIT
 Group: Development/Libraries
@@ -53,6 +53,9 @@ rm -rf $RPM_BUILD_ROOT
 %{_mandir}/man1/smartpngdiff.1*
 
 %changelog
+* Sat Nov 28 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.11.28-1.fmi
+- Only set --rpath for binaries when not using standard prefix
+
 * Fri Nov 27 2026 Andris Pavēnis <andris.pavenis@fmi.fi> 26.11.27-1.fmi
 - Repackage: should avoid setting --rpath for executables when not needed
 
